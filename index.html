@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ORIENTO Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ORIENTO Guide · Study tour do Armenii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Familjen+Grotesk:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F9517E;--pinkd:#E23D6A;--pinkl:#FFE3EB;--ink:#44464E;--txt:#4B4D55;--mut:#6B6B73;--line:#F1E6EB;--fs:17.5px;
+--bg:linear-gradient(165deg,#E4EFFC 0%,#EEEAF8 45%,#FBE4EE 100%)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{height:100vh;height:100dvh}
+#main{overflow-x:hidden}
+.pill{white-space:normal}
+body{background:#F2ECF6;background-image:var(--bg);color:var(--txt);font:var(--fs)/1.62 var(--bf,"Familjen Grotesk"),system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,.m{font-family:Montserrat,system-ui,sans-serif;line-height:1.2;margin:0;color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--pinkd)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:10px}
+img{display:block;width:100%;object-fit:cover;background:#f3e9ef}
+p{margin:0 0 .85em}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(120,90,140,.10)}
+.pill{display:inline-block;font-family:Montserrat;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;line-height:1.2}
+.pill.w{background:rgba(255,255,255,.28);color:#fff}
+.pill.p{background:var(--pinkl);color:var(--pinkd)}
+.lab{font-family:Montserrat;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.sh{font-family:Montserrat;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.01em;text-align:center;color:var(--ink);margin:30px 16px 14px}
+.more{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--pink);color:var(--pink);border-radius:999px;padding:4px 14px;font-family:Montserrat;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{flex:none;background:#fff;color:var(--ink);box-shadow:0 2px 14px rgba(120,90,140,.08);padding:max(8px,env(safe-area-inset-top)) 10px 8px;display:flex;align-items:center;gap:8px;min-height:60px}
+.hdr .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.hdr svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#back{display:none}#back.on{display:flex}
+.logo{height:26px;width:auto;background:none;margin-left:6px}
+.hdr .ttl{flex:1;font-family:Montserrat;font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.hdr .ttl small{display:block;font-family:"Familjen Grotesk";font-weight:500;font-size:13px;color:var(--mut)}
+#aa{background:#F5F0F4;font-family:Montserrat;font-weight:800;font-size:14px}
+</style>
+<header class="hdr">
+  <button class="ic" id="back" aria-label="Wstecz"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img class="logo" id="logo" role="link" tabindex="0" title="Strona główna" style="cursor:pointer" src="https://static.wixstatic.com/media/4bf90d_ad503cf04680494eb7b496609262cef2~mv2.png/v1/fit/w_260,h_80/logo.png" alt="ORIENTO">
+  <div class="ttl" id="ttl"></div>
+  <button class="ic" id="aa" aria-label="Wielkość tekstu">Aa</button>
+</header>
+
+<style>
+#main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:30px}
+.wrap{max-width:640px;margin:0 auto}
+/* START */
+.hero{position:relative;height:300px}
+.hero img{height:100%}
+.panel{position:relative;margin:-56px 14px 0;padding:22px 20px 20px;text-align:center}
+.panel h1{font-family:Montserrat;font-weight:700;font-size:26px;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
+.panel .sub{font-family:Montserrat;font-weight:700;font-size:13.5px;text-transform:uppercase;color:var(--ink);margin:8px 0 14px;line-height:1.35}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.badge{background:#FFD84D;color:#44464E;border-radius:14px;padding:7px 14px;font-family:Montserrat;font-weight:800;font-size:15px;line-height:1.15}
+.badge small{display:block;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6a5600}
+.badge.pk{background:var(--pinkl);color:var(--pinkd)}.badge.pk small{color:var(--pinkd)}
+.pdfb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;height:46px;padding:0 22px;border-radius:999px;background:var(--pink);color:#fff;font-family:Montserrat;font-weight:700;font-size:14px;text-decoration:none}
+.pdfb svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 14px 0}
+.quick button{padding:14px 6px 12px;text-align:center;font-family:Montserrat;font-weight:700;font-size:13px;color:var(--ink)}
+.quick i{display:flex;margin:0 auto 7px;width:46px;height:46px;border-radius:50%;background:var(--pinkl);color:var(--pinkd);align-items:center;justify-content:center}
+.quick svg,.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl{display:grid;gap:12px;margin:0 14px}
+.drow{display:flex;align-items:center;gap:14px;padding:12px;text-align:left;width:100%}
+.drow img{flex:none;width:84px;height:84px;border-radius:50%}
+.drow .tx{flex:1}
+.drow .t{display:block;font-family:Montserrat;font-weight:700;font-size:17px;color:var(--ink);line-height:1.25;margin:7px 0 0}
+.chev{flex:none;width:22px;height:22px;stroke:#b5b5bd;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.drow.today{box-shadow:0 0 0 3px var(--pink),0 6px 24px rgba(120,90,140,.10)}
+/* DZIEŃ – jak karta dnia na stronie */
+.dcard{margin:14px;overflow:hidden}
+.dhead{background:#fff;padding:16px 16px 14px;color:var(--ink)}
+.dhead h2{color:var(--ink);font-weight:700;font-size:22px;margin-top:10px}
+.dimg{height:210px}
+.dimg img{height:100%}
+.dbody{padding:16px 16px 6px}
+.dash{list-style:none;margin:0;padding:0}
+.dash li{position:relative;padding:0 0 12px 18px;line-height:1.55}
+.dash li:before{content:"–";position:absolute;left:0;top:0;color:var(--pink);font-weight:700}
+.dash b{color:var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.meta div{padding:11px 16px;font-size:15.5px;line-height:1.35;border-bottom:1px solid var(--line)}
+.meta div:nth-child(odd){border-right:1px solid var(--line)}
+.meta .lab{display:block;margin-bottom:3px}
+.note{margin:0 16px 14px;padding:12px 14px;border-radius:14px;background:var(--pinkl);color:var(--ink);font-size:16px;line-height:1.5}
+.pl{display:grid;gap:12px;margin:0 14px}
+.prow{display:flex;align-items:center;gap:14px;padding:12px;text-align:left;width:100%}
+.prow img,.prow .ph{flex:none;width:76px;height:76px;border-radius:50%}
+.prow .ph{background:var(--pinkl);color:var(--pink);display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:800;font-size:24px}
+.prow .t{display:block;font-family:Montserrat;font-weight:700;font-size:16.5px;color:var(--ink);line-height:1.25}
+.prow .s{display:block;font-size:14.5px;color:var(--mut);line-height:1.4;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prow .tx{flex:1}
+.pager{display:flex;gap:10px;margin:22px 14px 0}
+.pager button{flex:1;height:52px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 4px 16px rgba(120,90,140,.10);font-family:Montserrat;font-weight:700;font-size:14px;padding:0 10px}
+.pager button.go{background:var(--pink);color:#fff;box-shadow:none}
+.pager button:disabled{visibility:hidden}
+/* MIEJSCE */
+.pimg{height:270px}
+.pimg img{height:100%}
+.art{margin:-40px 14px 0;padding:22px 20px 10px;position:relative}
+.noimg .art{margin-top:14px}
+.art h2{font-weight:700;font-size:24px;color:var(--ink);margin:10px 0 14px}
+.where{display:flex;gap:10px;background:#F7F3F8;border-radius:14px;padding:11px 13px;font-size:15.5px;line-height:1.45;margin-bottom:18px}
+.where svg{flex:none;width:20px;height:20px;stroke:var(--pink);fill:none;stroke-width:2;margin-top:2px}
+.art h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin:22px 0 8px}
+.dots{margin:0;padding-left:20px}
+.dots li{margin:7px 0;line-height:1.55}
+.dots li::marker{color:var(--pink)}
+.onsite{background:var(--pinkl);border-radius:14px;padding:12px 14px;margin:10px 0 14px;line-height:1.5}
+.onsite .lab{display:block;margin-bottom:3px}
+</style>
+<main id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+
+<style>
+.nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(120,90,140,.10)}
+.nav button{height:54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Montserrat;font-weight:700;font-size:11px;color:#8b8b93}
+.nav button.on{color:var(--pink);background:var(--pinkl)}
+</style>
+<nav class="nav" id="nav" aria-label="Menu">
+  <button data-r="" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Program</button>
+  <button data-r="napisy"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 13h4M12 13h6M6 16h8"/></svg>Napisy</button>
+  <button data-r="karty"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Karty</button>
+  <button data-r="armenia"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 7 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg>Armenia</button>
+  <button data-r="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
+</nav>
+
+<style>
+.lead{margin:16px 16px 0;font-size:16.5px;line-height:1.5;text-align:center;color:var(--txt)}
+.kg{display:grid;gap:12px;margin:14px 14px 0}
+.kc{text-align:left;padding:16px 18px;width:100%}
+.kc .b{display:block;font-size:21px;font-weight:600;color:var(--ink);line-height:1.3;margin:8px 0 6px}
+.kc .pp{display:block;font-size:14.5px;color:var(--mut)}
+.full{position:fixed;inset:0;z-index:40;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+.full.on{display:flex}
+.full .b{font-size:clamp(30px,9vw,58px);font-weight:600;color:var(--ink);line-height:1.25}
+.full .p{margin-top:22px;color:var(--mut)}
+.full .x{margin-top:28px}
+.contact{display:flex;align-items:center;gap:14px;padding:13px 16px;margin:0 14px 10px;text-decoration:none;color:var(--ink)}
+.contact i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pinkl);color:var(--pinkd);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Montserrat;font-weight:800;font-size:13px}
+.contact span{display:block;font-size:19px;font-weight:600}
+.contact .lab{font-size:11px;font-weight:700}
+.ib{margin:0 14px 12px;padding:16px 18px}
+.ib h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.ib ul{margin:0;padding-left:20px}
+.ib li{margin:6px 0;line-height:1.5}
+.ib li::marker{color:var(--pink)}
+.wl{margin:0 14px 12px;padding:14px 0 13px}
+.wl h3{font-size:16px;font-weight:700;color:var(--ink);padding:0 16px}
+.wl .s{font-size:13.5px;color:var(--mut);padding:0 16px 8px}
+.wr{display:flex;overflow-x:auto;gap:8px;padding:0 12px;scrollbar-width:none}
+.wr::-webkit-scrollbar{display:none}
+.wd{flex:0 0 74px;border-radius:14px;background:#F7F3F8;padding:8px 4px;text-align:center;font-size:13px;line-height:1.3}
+.wd.trip{background:var(--pink);color:#fff}
+.wd b{display:block;font-family:Montserrat;font-size:11.5px}
+.wd .ic2{display:block;font-size:22px;line-height:1.35}
+.wd .tt{font-weight:700;font-size:15px}
+.wd .lo{opacity:.7}
+.bigbtn{display:flex;align-items:center;justify-content:center;height:60px;margin:16px 14px;border-radius:999px;background:var(--pink);color:#fff;font-family:Montserrat;font-weight:800;font-size:16px;text-decoration:none;width:calc(100% - 28px)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(20,10,20,.35);align-items:flex-end}
+.sheet.on{display:flex}
+.sheet>div{width:100%;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;text-align:center}
+.seg{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.seg button{flex:1;height:52px;border-radius:999px;background:#F5F0F4;color:var(--ink);font-family:Montserrat;font-weight:800;font-size:17px}
+.seg span{min-width:48px;text-align:center;font-weight:700}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.fonts button{border-radius:16px;background:#F5F0F4;padding:10px 12px;text-align:left;font-size:17px;color:var(--ink);line-height:1.2}
+.fonts button small{display:block;font-family:'Familjen Grotesk',sans-serif;font-size:11.5px;color:var(--mut);margin-top:3px}
+.fonts button.on{box-shadow:inset 0 0 0 2px var(--pink);background:#fff}
+.ok{width:100%;height:52px;border-radius:999px;background:var(--pink);color:#fff;font-family:Montserrat;font-weight:800}
+</style>
+
+<style>
+.kbar{position:sticky;top:0;z-index:2;padding:12px 14px 8px;background:linear-gradient(#eef0fb,#eef0fbee 80%,transparent)}
+.seg2{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(120,90,140,.10)}
+.seg2 button{flex:1;height:42px;border-radius:999px;font-family:Montserrat;font-weight:700;font-size:13.5px;color:var(--ink)}
+.seg2 button.on{background:var(--pink);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:36px;padding:0 14px;border-radius:999px;background:#fff;font-family:Montserrat;font-weight:700;font-size:12.5px;color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff}
+.own{margin:6px 14px 0;padding:14px 16px}
+.own textarea{display:block;width:100%;margin:8px 0 10px;border:0;border-radius:14px;background:#F7F3F8;padding:12px;font:17px/1.4 var(--bf,"Familjen Grotesk"),sans-serif;color:var(--ink);resize:vertical}
+.ownb{width:100%;height:48px;border-radius:999px;background:var(--pink);color:#fff;font-family:Montserrat;font-weight:800;font-size:14px}
+.fg{display:grid;gap:12px;margin:14px 14px 0}
+.fc{padding:16px 18px 6px}
+.fn{display:inline-block;font-family:Montserrat;font-weight:800;font-size:20px;color:var(--pink);line-height:1.1}
+.fc h3{font-size:17px;font-weight:700;margin:6px 0 6px}
+.fc p{color:var(--txt)}
+</style>
+<style>
+body.embed{height:auto;overflow:auto;display:block}
+body.embed .hdr,body.embed .nav{display:none}
+body.embed #main{overflow:visible;padding-bottom:16px}
+.launch .hero{height:240px;border-radius:22px;overflow:hidden;margin:12px 12px 0}
+.launch .panel{margin-top:-46px}
+.launch .bigbtn{margin:16px 12px 8px;width:calc(100% - 24px)}
+.launch .sec2{display:flex;gap:10px;margin:0 12px}
+.launch .sec2 a,.launch .sec2 button{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;background:#fff;color:var(--ink);font-family:Montserrat;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 16px rgba(120,90,140,.10)}
+.launch .pdfb{background:#fff;color:var(--pinkd);box-shadow:inset 0 0 0 1.5px var(--pink)}
+.launch .pdfb svg{stroke:var(--pinkd)}
+.launch .tip{margin:12px 16px 0;font-size:14.5px;color:var(--mut);text-align:center;line-height:1.45}
+</style>
+<style>
+.mapb{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;margin:6px 0 16px;border-radius:999px;background:#F5F0F4;color:var(--ink);font-family:Montserrat;font-weight:700;font-size:14px;text-decoration:none}
+.mapb svg{width:18px;height:18px;stroke:var(--pink);fill:none;stroke-width:2}
+.sos{display:flex;align-items:center;gap:14px;margin:6px 14px 0;padding:14px 16px;width:calc(100% - 28px);text-align:left}
+.sos .si{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:800;font-size:15px}
+.sos b{display:block;font-family:Montserrat;font-size:16px;color:var(--ink)}
+.sos small{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.sosv{position:fixed;inset:0;z-index:70;background:#fff;display:none;overflow-y:auto}
+.sosv.on{display:block}
+.sosin{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.sosl{font-family:Montserrat;font-weight:800;font-size:30px;line-height:1.2;color:var(--pinkd)}
+.sosx{font-size:21px;font-weight:600;color:var(--ink);margin-top:12px;line-height:1.3}
+.sosp{margin:22px 0 18px;font-size:18px;color:var(--ink);line-height:1.4}
+.sosp b{font-size:26px}
+.sosloc,.sosc{height:58px;border-radius:999px;font-family:Montserrat;font-weight:800;font-size:16px}
+.sosloc{background:var(--pink);color:#fff}
+.sosc{background:#F5F0F4;color:var(--ink);margin-top:10px}
+.sosst{font-size:14px;color:var(--mut);margin-top:8px;min-height:18px}
+.copyb{padding:0 16px}
+.inst{margin:0 14px 12px;padding:16px 18px}
+.inst .bigbtn{margin:12px 0 4px;width:100%}
+</style>
+<style>
+/* NAPISY NA ŻYWO */
+.cap{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#fff;background-image:var(--bg)}
+.cap.on{display:flex}
+.ctop{flex:none;display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);box-shadow:0 2px 14px rgba(120,90,140,.08);padding:max(10px,env(safe-area-inset-top)) 10px 10px}
+.ctop .st{flex:1;font-family:Montserrat;font-weight:700;font-size:14.5px;line-height:1.25}
+.ctop .st small{display:block;font-family:"Familjen Grotesk";font-weight:500;font-size:12.5px;color:var(--mut)}
+.ctop button{height:42px;min-width:42px;padding:0 9px;border-radius:999px;background:#F5F0F4;font-family:Montserrat;font-weight:800;font-size:13.5px;color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;background:#c9c9cf;flex:none;margin-left:4px}
+.dot.on{background:#2fbf63;box-shadow:0 0 0 5px rgba(47,191,99,.2)}
+.dot.err{background:#e5484d}
+#feedw{flex:1;overflow:hidden;padding:12px 12px 0;display:flex}
+#feed{flex:1;overflow-y:auto;font-family:var(--bf,"Familjen Grotesk"),sans-serif;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px 10px;font-size:var(--cfs,30px);line-height:1.38;font-weight:500;color:#44464E;box-shadow:0 6px 24px rgba(120,90,140,.10)}
+#feed .ln{margin:0 0 .55em}
+#feed time{display:block;font-family:Montserrat;font-size:11.5px;font-weight:700;color:#8b8b93;letter-spacing:.06em}
+#feed .old{color:#8b8b93}
+#feed .int{color:#8b8b93}
+#feed .empty{font-size:18px;color:var(--mut);line-height:1.5;margin-top:18vh;text-align:center}
+.cbot{flex:none;display:flex;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#fff}
+.cbot button{height:58px;border-radius:999px;font-family:Montserrat;font-weight:800;font-size:15px;color:var(--ink);background:#F5F0F4;padding:0 18px}
+.cbot .start{flex:1;background:var(--pink);color:#fff}
+.cbot .start.live{background:#F5F0F4;color:var(--ink)}
+</style>
+<section class="cap" id="cap" aria-label="Napisy na żywo">
+  <div class="ctop">
+    <span class="dot" id="cdot"></span>
+    <div class="st" id="cst">Napisy na żywo<small>Ostatnie 10 minut</small></div>
+    <button id="cminus" aria-label="Mniejszy tekst">A−</button><button id="cplus" aria-label="Większy tekst">A+</button><button id="clang" aria-label="Język">PL</button><button id="cx" aria-label="Zamknij">✕</button>
+  </div>
+  <div id="feedw"><div id="feed" aria-live="polite"></div></div>
+  <div class="cbot"><button class="start" id="cgo">▶ Start</button><button id="ccopy" class="copyb">Kopiuj</button><button id="cclr">Wyczyść</button></div>
+</section>
+
+<div class="sosv" id="sos" role="dialog" aria-modal="true" aria-label="SOS">
+  <div class="sosin">
+    <div class="sosl">Jestem osobą Głuchą. Potrzebuję pomocy.</div>
+    <div class="sosx">Ես խուլ եմ։ Ինձ օգնություն է պետք։</div>
+    <div class="sosx">Я глухой. Мне нужна помощь.</div>
+    <div class="sosx">I am Deaf. I need help.</div>
+    <div class="sosp">Proszę zadzwonić do mojego przewodnika<br><b>+995 558 45 72 21</b></div>
+    <button class="sosloc" id="sosloc">Wyślij moją lokalizację na WhatsApp</button>
+    <div class="sosst" id="sosst"></div>
+    <button class="sosc" id="sosc">Zamknij</button>
+  </div>
+</div>
+<div class="full" id="full" role="dialog" aria-modal="true"><div class="b" id="fb"></div><div class="p" id="fp"></div><span class="more x">Zamknij</span></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ustawienia tekstu"><div>
+  <h3>Wielkość tekstu</h3>
+  <div class="seg"><button id="fm" aria-label="Mniejszy tekst">A−</button><span id="fv">18</span><button id="fp2" aria-label="Większy tekst">A+</button></div>
+  <h3>Czcionka</h3>
+  <div class="fonts" id="fonts">
+    <button data-f="Familjen Grotesk" style="font-family:'Familjen Grotesk'">Standardowa<small>Familjen Grotesk</small></button>
+    <button data-f="Atkinson Hyperlegible" style="font-family:'Atkinson Hyperlegible'">Najczytelniejsza<small>Atkinson Hyperlegible</small></button>
+    <button data-f="Montserrat" style="font-family:Montserrat">Szeroka<small>Montserrat</small></button>
+    <button data-f="Lora" style="font-family:Lora">Szeryfowa<small>Lora</small></button>
+  </div>
+  <button class="ok" id="sok">Gotowe</button>
+</div></div>
+
+<script>
+{
+const P={
+ yerevan:'4bf90d_07442060449d44e1bf6300e2670581e1~mv2.jpg',
+ ararat:'4bf90d_29e31033dde249149ff1c051b0161e07~mv2.jpg',
+ garni:'4bf90d_136cbfcd14144aac9c4b74deddd4de23~mv2.jpg',
+ geghard:'4bf90d_c9f17ae2d8014d8eb40377d50476a94d~mv2.jpg',
+ khor:'4bf90d_a898a9c067cc4137bdacb5f2a445a62c~mv2.webp',
+ khor2:'4bf90d_b6ddb6481d934281a917c6b422e059d1~mv2.webp',
+ areni:'4bf90d_bb0fc923d91e4786bb731e7cf600b98d~mv2.jpg',
+ noravank:'4bf90d_67b183f749b74472a7ad7e81d1866354~mv2.jpg',
+ goris:'4bf90d_270a289acf544992b78384c53e77bb0e~mv2.jpg',
+ tatev:'4bf90d_d950b0e6767b48af829f3c690e83f9e7~mv2.jpg',
+ tatev2:'nsplsh_dd145bef4e4a4f47b88c096ec3476b67~mv2.jpg',
+ sevan:'nsplsh_6295db85de544dd8aa6eae595a767b18~mv2.jpg',
+ garni2:'nsplsh_f7eeede9ebab41d68dbe664af301392e~mv2.jpg'
+};
+
+const DAYS=[
+ {n:'30.01',wd:'sob',tag:'Dzień 1 · sobota, 30 stycznia',title:'Wylot z Warszawy',photo:P.ararat,
+  meta:[['Lot','LO727 · WAW 21:25 → EVN 04:05'],['Nocleg','w samolocie']],
+  plan:[['21:25','Wylot z Lotniska Chopina w Warszawie bezpośrednim lotem LOT do Erywania (ok. 3 h 40 min lotu).'],['04:05','Przylot do Erywania już 31 stycznia (czas lokalny, +3 h względem Polski).']],
+  note:'Po odebraniu bagażu i wyjściu z hali przylotów czeka przewodnik ORIENTO z tabliczką ORIENTO Travel. Proszę od razu napisać na WhatsAppie, że Pan wylądował.',
+  places:[
+   {n:'Lotnisko Zwartnoc w Erywaniu',ph:null,g:'Ok. 12 km na zachód od centrum Erywania, ok. 20–25 min jazdy do hotelu.',
+    t:['Główne lotnisko Armenii nosi nazwę pobliskich ruin katedry Zwartnoc, które zobaczymy 1 lutego. Kontrola paszportowa dla obywateli UE jest prosta – wiza nie jest potrzebna.','W hali przylotów działają kantory, bankomaty i stoiska operatorów komórkowych (m.in. Team, Viva, Ucom). Warto od razu kupić kartę SIM lub eSIM z internetem – przyda się do WhatsAppa i napisów na żywo.'],
+    k:['Kurs dramów na lotnisku jest zwykle trochę gorszy niż w mieście – wystarczy wymienić niewielką kwotę na pierwsze wydatki.'],
+    p:'Przewodnik pomoże przy zakupie karty SIM. Wystarczy pokazać mu wiadomość na telefonie.'}
+  ]},
+
+ {n:'31.01',wd:'nd',tag:'Dzień 2 · niedziela, 31 stycznia',title:'Przylot do Erywania i inspekcje hoteli',photo:P.yerevan,
+  meta:[['Nocleg','hotel 3*, Erywań'],['Posiłki','kolacja powitalna'],['Przejazdy','po mieście']],
+  plan:[['ok. 04:30','Transfer z lotniska do hotelu i odpoczynek po nocnym locie.'],['w ciągu dnia','Inspekcja dwóch hoteli 3* w Erywaniu: pokoje, restauracja, sale – z perspektywy organizatora grup.'],['popołudnie','Spacer po centrum: Plac Republiki, Aleja Północna, gmach Opery, Kaskada.'],['wieczór','Kolacja powitalna z kuchnią ormiańską.']],
+  places:[
+   {n:'Erywań',ph:null,g:'Stolica Armenii, ok. 1,1 mln mieszkańców, na wysokości ok. 1000 m n.p.m., na skraju Równiny Araratu.',
+    t:['Erywań jest jednym z najstarszych stale zamieszkanych miast świata. Jego początki to twierdza Erebuni, założona w 782 r. p.n.e. przez urartyjskiego króla Argiszti I – o 29 lat wcześniej niż Rzym. Napis klinowy upamiętniający założenie twierdzy można zobaczyć w muzeum Erebuni na wzgórzu w południowej części miasta.','Obecny wygląd centrum to dzieło XX wieku. W 1924 r. architekt Aleksander Tamanian zaprojektował nowe miasto: koliste i promieniste aleje, zielony pierścień parków wokół centrum i reprezentacyjne gmachy z różowego, żółtego i pomarańczowego tufu wulkanicznego. Stąd przydomek „Różowe Miasto”. Kolor tufu zmienia się w ciągu dnia – najładniej wygląda w popołudniowym słońcu.'],
+    k:['W pogodne dni nad miastem widać ośnieżony Ararat – najlepiej rano i przy mroźnej, czystej pogodzie, czyli właśnie zimą.','Po mieście rozsiane są „pulpulaki” – małe kamienne poidełka z wodą pitną z gór. Woda w nich jest zimna i bezpieczna do picia.'],
+    p:'Centrum jest zwarte i płaskie; spacer prowadzi chodnikami i deptakami. Zimą chodniki mogą być oblodzone.'},
+   {n:'Plac Republiki',ph:null,g:'Ścisłe centrum Erywania, punkt zerowy miasta.',
+    t:['Reprezentacyjne serce stolicy, zaprojektowane przez Tamaniana i budowane od lat 20. do 50. XX wieku. Plac ma owalny kształt. Otaczają go monumentalne gmachy z różowego i żółtego tufu: siedziba rządu z wieżą zegarową, ministerstwa, hotel Marriott (dawny hotel Armenia) oraz budynek Muzeum Historii Armenii i Galerii Narodowej.','Fasady zdobią motywy zaczerpnięte ze średniowiecznej architektury ormiańskiej: arkady, rzeźbione gzymsy, ornamenty geometryczne. Przed muzeum znajduje się basen „śpiewających fontann” – latem wieczorami woda tańczy tu do muzyki, zimą fontanny są wyłączone.'],
+    k:['W czasach radzieckich był to Plac Lenina; pomnik Lenina stał na placu do 1991 r.'],
+    p:'Dobre miejsce na pierwsze zdjęcia i krótką orientację w mieście.'},
+   {n:'Aleja Północna i Opera',ph:null,g:'Deptak łączący Plac Republiki z placem Wolności, przy którym stoi gmach Opery.',
+    t:['Aleja Północna to nowoczesny, szeroki deptak otwarty w 2007 r. – realizacja części dawnego planu Tamaniana. Jest pełna kawiarni, sklepów i ławek; wieczorami spacerują tu mieszkańcy.','Na jej końcu stoi Narodowy Teatr Opery i Baletu im. Aleksandra Spendiarowa, otwarty w 1933 r., również według projektu Tamaniana. Wokół rozciąga się park z kawiarniami i małym jeziorkiem Łabędzim, zimą zamienianym w lodowisko.'],
+    k:['Za gmach Opery Tamanian otrzymał w 1937 r. złoty medal na Wystawie Światowej w Paryżu.'],
+    p:'W okolicy jest dużo kawiarni – dobre miejsce na ciepłą kawę po ormiańsku.'},
+   {n:'Kaskada',ph:null,g:'Na zboczu na północ od Opery, ok. 10 min spacerem od placu Wolności.',
+    t:['Ogromne schody z białego wapienia (572 stopnie) łączące centrum z wyżej położoną dzielnicą. Projekt powstał w latach 70. XX wieku, a budowę dokończono dopiero w XXI wieku dzięki ormiańsko-amerykańskiemu kolekcjonerowi Gerardowi Cafesjianowi.','Wewnątrz działa Centrum Sztuki Cafesjian, a w ogrodzie u stóp schodów i na tarasach stoją rzeźby współczesnych artystów – m.in. słynny gruby „Kot” Fernanda Botero. Z tarasów rozciąga się panorama Erywania, a w pogodny dzień widok na Ararat.'],
+    k:['Nie trzeba wchodzić po schodach: wewnątrz budynku działają ruchome schody, które wywożą na sam szczyt.'],
+    p:'Na górę najwygodniej wjechać ruchomymi schodami w środku, a zejść po tarasach. Zimą stopnie na zewnątrz mogą być śliskie.'}
+  ]},
+
+ {n:'1.02',wd:'pon',tag:'Dzień 3 · poniedziałek, 1 lutego',title:'Garni – Gegard – Zwartnoc',photo:P.garni,
+  meta:[['Nocleg','hotel 3*, Erywań'],['Posiłki','śniadanie, kolacja'],['Jazda','ok. 2 h 40 min']],
+  plan:[['rano','Przejazd do Garni (ok. 30 km na wschód od Erywania).'],['przedpołudnie','Klasztor Gegard, częściowo wykuty w skale (ok. 10 km dalej).'],['po południu','Ruiny katedry Zwartnoc na zachód od Erywania i powrót do miasta.'],['wieczór','Kolacja.']],
+  places:[
+   {n:'Świątynia w Garni',ph:P.garni2,g:'Wieś Garni, prowincja Kotajk, ok. 30 km na wschód od Erywania, na krawędzi wąwozu rzeki Azat.',
+    t:['Jedyna zachowana na terenie byłego ZSRR budowla grecko-rzymska z kolumnadą. Wzniesiono ją w I wieku n.e. (tradycyjnie datowana na 77 r.), za panowania króla Tiridatesa I, prawdopodobnie ku czci boga słońca Mihra. Stoi na wysokim podium z dziewięcioma stopniami i ma 24 kolumny w porządku jońskim, wykonane z miejscowego bazaltu.','Świątynia była częścią twierdzy Garni – letniej rezydencji królów Armenii, położonej na trójkątnym cyplu, z trzech stron chronionym przez urwiska. Po przyjęciu chrześcijaństwa w 301 r. większość pogańskich świątyń zniszczono, ale ta ocalała, prawdopodobnie jako część rezydencji królewskiej.','W 1679 r. świątynię zburzyło trzęsienie ziemi. Przez prawie 300 lat leżała w gruzach, aż w latach 1969–1975 odbudowano ją z oryginalnych kamieni. Brakujące fragmenty uzupełniono gładkim kamieniem, dlatego łatwo odróżnić, co jest oryginałem.'],
+    k:['Obok świątyni zachowały się ruiny łaźni królewskiej z III wieku z mozaiką przedstawiającą bóstwa morskie i grecką inskrypcją: „Pracowaliśmy, nie otrzymując nic”.','W wąwozie poniżej znajduje się „Symfonia Kamieni” – ściana z regularnych, sześciokątnych kolumn bazaltowych, przypominających piszczałki organów. Z krawędzi cypla widać wąwóz.','Dziś świątynia jest miejscem spotkań wyznawców odrodzonej ormiańskiej religii przedchrześcijańskiej.'],
+    p:'Od parkingu do świątyni idzie się kilka minut alejką. Przy krawędzi wąwozu są barierki, ale proszę uważać na oblodzone fragmenty.'},
+   {n:'Klasztor Gegard',ph:P.geghard,g:'Ok. 10 km za Garni, na końcu drogi w górnej części wąwozu rzeki Azat, ok. 40 km od Erywania.',
+    t:['Według tradycji klasztor założył w IV wieku św. Grzegorz Oświeciciel przy świętym źródle w jaskini. Dawniej nazywano go Ajriwank – „klasztor w jaskini”. Obecna nazwa, Gegardawank, oznacza „klasztor włóczni”: przez wieki przechowywano tu włócznię, którą według tradycji przebito bok Chrystusa na krzyżu. Dziś relikwia znajduje się w skarbcu katedry w Eczmiadzynie.','Główny kościół Katogike zbudowano w 1215 r. Za nim, w litej skale, wykuto kolejne kościoły i kaplice. Przez wieki fundowali je książęta z rodu Proszian, których herb – orzeł trzymający w szponach baranka, a pod nim lwy – widać wyrzeźbiony w skale jednej z kaplic.','W jednej ze skalnych kaplic wciąż wypływa źródło. Woda uznawana jest za świętą i leczniczą. Wnętrza są ciemne, oświetlone tylko światłem z otworów w sklepieniu.','Gegard razem z górną doliną Azatu jest wpisany na listę światowego dziedzictwa UNESCO (2000).'],
+    k:['Skalne kaplice słyną z niezwykłej akustyki – gdy śpiewa chór, dźwięk wypełnia całe wnętrze, a w kamieniu czuć wibracje.','Na drzewach przy klasztorze wiszą zawiązane chusteczki i wstążki – to prośby i życzenia odwiedzających. Na półkach skalnych ludzie kładą też kamyki „na szczęście”.','Przy parkingu miejscowe kobiety sprzedają gatę (słodkie pieczywo) i sudżuch – orzechy włoskie w zastygłym soku winogronowym.'],
+    p:'Na teren wchodzi się przez bramę z parkingu, nieco pod górę. Posadzki w skalnych kaplicach są nierówne, a wnętrza ciemne – warto mieć latarkę w telefonie.'},
+   {n:'Katedra Zwartnoc',ph:null,g:'Prowincja Armawir, ok. 15 km na zachód od centrum Erywania, przy drodze do Eczmiadzynu, niedaleko lotniska.',
+    t:['Ruiny okrągłej, trzykondygnacyjnej katedry zbudowanej w latach 643–652 przez katolikosa Nersesa III, zwanego Budowniczym. Nazwa oznacza „świątynię czuwających aniołów” – według tradycji na tym miejscu spotkali się król Tiridates III i św. Grzegorz Oświeciciel.','Katedra miała ok. 45 m wysokości i była jedną z najśmielszych konstrukcji swoich czasów. Zawaliła się w X wieku, prawdopodobnie w wyniku trzęsienia ziemi, i przez stulecia leżała zasypana. Odkopano ją dopiero na początku XX wieku. Na miejscu stoi model pokazujący, jak mogła wyglądać.','Zachowały się kolumny z kapitelami w kształcie orłów z rozpostartymi skrzydłami i koszy plecionych z liści, a także płaskorzeźby winorośli i granatów. Zwartnoc jest wpisany na listę UNESCO razem z katedrą i kościołami Eczmiadzynu.'],
+    k:['Od tej katedry wzięło nazwę międzynarodowe lotnisko w Erywaniu.','Przy dobrej pogodzie ruiny tworzą piękny kadr z Araratem w tle.'],
+    p:'Teren jest płaski i otwarty, spacer po ruinach jest łatwy. Na miejscu działa małe muzeum.'}
+  ]},
+
+ {n:'2.02',wd:'wt',tag:'Dzień 4 · wtorek, 2 lutego',title:'Chor Wirap – Areni – Nowarank – Gorys',photo:P.khor2,
+  meta:[['Nocleg','hotel 3*, Gorys'],['Posiłki','śniadanie, kolacja'],['Jazda','ok. 4 h 55 min']],
+  note:'Wczesny wyjazd: ok. 08:00 – dokładną godzinę podamy wieczorem dzień wcześniej. Bagaż zabieramy ze sobą, bo nocujemy w Gorysie.',
+  plan:[['ok. 08:00','Wyjazd z Erywania na południe, przez Równinę Araratu.'],['rano','Klasztor Chor Wirap z widokiem na Ararat (ok. 45 km od Erywania).'],['południe','Areni: degustacja wina (ok. 110 km od Erywania).'],['po południu','Klasztor Nowarank w czerwonym wąwozie Amaghu.'],['późne popołudnie','Przejazd przez przełęcz Worotan do Gorysu, inspekcja hotelu i kolacja.']],
+  places:[
+   {n:'Równina Araratu',ph:null,g:'Szeroka dolina na południe od Erywania, wzdłuż rzeki Araks i granicy z Turcją.',
+    t:['Najżyźniejszy region Armenii: sady moreli, winnice, szklarnie i stawy rybne. Stąd pochodzi słynna ormiańska morela – jej łacińska nazwa to Prunus armeniaca, „śliwa armeńska”.','Po prawej stronie drogi przez cały czas widać Ararat. Granica z Turcją biegnie rzeką Araks, kilka kilometrów od drogi.'],
+    k:['Morela jest dla Ormian owocem-symbolem – drewno moreli służy też do wyrobu duduka, tradycyjnego instrumentu.'],p:''},
+   {n:'Chor Wirap',ph:P.khor,g:'Prowincja Ararat, przy wsi Lusarat, ok. 45 km na południe od Erywania, kilkaset metrów od granicy z Turcją.',
+    t:['Nazwa oznacza „głęboki loch”. To jedno z najważniejszych miejsc w historii Armenii. Według tradycji król Tiridates III przez około 13 lat więził tu w podziemnej studni św. Grzegorza Oświeciciela za to, że ten wyznawał chrześcijaństwo. Gdy król ciężko zachorował, uwolniony Grzegorz go uzdrowił. Tiridates przyjął chrzest, a w 301 r. Armenia jako pierwsze państwo na świecie uznała chrześcijaństwo za religię państwową.','Obecny klasztor pochodzi głównie z XVII wieku. Loch znajduje się pod kaplicą św. Jerzego: ma ok. 6 m głębokości, a schodzi się do niego po stromej, pionowej metalowej drabinie.','Z Chor Wirap Ararat widać najbliżej. Góra ma dwa szczyty: Wielki Ararat (Masis, 5137 m n.p.m.) i Mały Ararat (Sis, 3896 m). Według Biblii tu osiadła Arka Noego. Ararat jest narodowym symbolem Ormian i widnieje w herbie Armenii, choć od 1921 r. leży na terytorium Turcji.'],
+    k:['Przy klasztorze sprzedawane są białe gołębie – wypuszcza się je z życzeniem, które ma się spełnić.','Ararat najlepiej widać rano i w mroźne, czyste dni – zima daje na to największe szanse.'],
+    p:'Do klasztoru prowadzi krótkie podejście pod górę. Zejście do lochu jest dobrowolne: drabina jest stroma i wąska, potrzebne są obie ręce – torbę lepiej zostawić na górze.'},
+   {n:'Areni – wino z najstarszą historią',ph:P.areni,g:'Wieś w prowincji Wajoc Dzor, w dolinie rzeki Arpa, ok. 110 km od Erywania.',
+    t:['W jaskini Areni-1, nad rzeką Arpa, archeolodzy odkryli w 2007–2011 r. najstarszą znaną winiarnię na świecie. Ma ok. 6100 lat: zachowały się w niej gliniana kadź do wyciskania winogron stopami, naczynia do fermentacji i nasiona winorośli.','W tej samej jaskini znaleziono najstarszy znany skórzany but na świecie – ma ok. 5500 lat, jest wykonany z jednego kawałka skóry i świetnie zachowany dzięki suchemu, chłodnemu klimatowi jaskini.','Wieś słynie z miejscowego szczepu czerwonych winogron, który nosi tę samą nazwę – areni. Daje wina o owocowym, świeżym smaku. Podczas degustacji spróbujemy win z tego regionu i dowiemy się, jak dziś wygląda ormiańskie winiarstwo.'],
+    k:['W Areni co roku na początku października odbywa się popularne święto wina.','W Armenii wino tradycyjnie dojrzewa w glinianych amforach zakopanych w ziemi, zwanych karas.'],
+    p:'Degustacja jest wliczona w program.'},
+   {n:'Klasztor Nowarank',ph:P.noravank,g:'Prowincja Wajoc Dzor, ok. 8 km od głównej drogi w głąb wąwozu Amaghu, ok. 120 km od Erywania.',
+    t:['Droga do klasztoru prowadzi wąskim wąwozem o czerwonych, ceglastych skałach – to jeden z najbardziej malowniczych krajobrazów Armenii. Klasztor założono na początku XIII wieku. Był siedzibą biskupów i rodową nekropolią książąt z rodu Orbelianów, władców Sjuniku.','Najbardziej znany jest dwukondygnacyjny kościół Matki Bożej z 1339 r. Na dole znajduje się grobowiec rodu, na górze kaplica, do której prowadzą wąskie, wspornikowe schody na zewnętrznej ścianie – bez poręczy.','Autorem wielu reliefów i chaczkarów jest słynny średniowieczny architekt, rzeźbiarz i miniaturzysta Momik, który został tu pochowany. Nad wejściem do jednego z kościołów zachował się rzadki relief przedstawiający Boga Ojca – w sztuce ormiańskiej to wyjątek.'],
+    k:['Chaczkar to kamienna stela z wyrzeźbionym krzyżem i bogatym ornamentem – symbol Armenii. Każdy chaczkar jest inny; sztuka ich wykonywania jest na liście niematerialnego dziedzictwa UNESCO.','Na okolicznych skałach żyją dzikie kozy bezoarowe – czasem można je wypatrzeć.'],
+    p:'Na zewnętrzne schody kościoła lepiej nie wchodzić zimą – są wąskie i mogą być oblodzone. Teren wokół klasztoru jest płaski.'},
+   {n:'Przełęcz Worotan',ph:null,g:'Granica prowincji Wajoc Dzor i Sjunik, ok. 2344 m n.p.m.',
+    t:['Najwyższy punkt dzisiejszej trasy. Droga wspina się serpentynami na rozległy, bezleśny płaskowyż; zimą krajobraz jest surowy, biały i bardzo rozległy. Za przełęczą zaczyna się Sjunik – najbardziej wysunięta na południe i najbardziej górzysta prowincja Armenii.'],
+    k:['Na przełęczy jest wyraźnie zimniej niż w Erywaniu i często wieje. Proszę mieć ciepłą kurtkę pod ręką w autobusie.'],p:''},
+   {n:'Gorys',ph:P.goris,g:'Prowincja Sjunik, ok. 240 km od Erywania, ok. 1400 m n.p.m.',
+    t:['Spokojne miasteczko (ok. 20 tys. mieszkańców) w górskiej kotlinie. Centrum ma regularną siatkę ulic zaplanowaną w XIX wieku i domy z ciosanego kamienia z drewnianymi balkonami.','Nad miastem wznoszą się skały o fantazyjnych kształtach, przypominające piramidy i wieże. To dawne Stare Gorys – osada, w której do XX wieku mieszkano w domach wykutych w miękkiej skale wulkanicznej. W okolicy jest więcej takich jaskiniowych wsi, m.in. Chndzoresk.','Gorys to dobra baza wypadowa do Tatewu i całego Sjuniku, dlatego dla grup jest to naturalne miejsce noclegu na trasie na południe.'],
+    k:['Region słynie z owocowych wódek (zwłaszcza z morwy) i domowych przetworów – konfitur z orzechów, fig czy płatków róż.'],
+    p:'Tu zrobimy inspekcję hotelu i zjemy kolację. Nocą może być bardzo zimno (nawet ok. −11°C).'}
+  ]},
+
+ {n:'3.02',wd:'śr',tag:'Dzień 5 · środa, 3 lutego',title:'Gorys – Tatew – Erywań',photo:P.tatev,
+  meta:[['Nocleg','hotel 3*, Erywań'],['Posiłki','śniadanie, kolacja'],['Jazda','ok. 5 h 25 min']],
+  note:'Kolejka może zostać wstrzymana przy silnym wietrze. Wtedy napiszemy na WhatsAppie, jak zmienia się plan dnia.',
+  plan:[['rano','Przejazd z Gorysu do dolnej stacji kolejki Skrzydła Tatewu we wsi Halidzor.'],['przedpołudnie','Przejazd kolejką nad wąwozem Worotanu i zwiedzanie klasztoru Tatew.'],['ok. 13:00','Wyjazd z Tatewu i długi przejazd powrotny do Erywania.'],['wieczór','Kolacja w Erywaniu.']],
+  places:[
+   {n:'Skrzydła Tatewu (Wings of Tatev)',ph:null,g:'Dolna stacja: wieś Halidzor koło Gorysu. Górna stacja: przy klasztorze Tatew.',
+    t:['Kolejka linowa otwarta w 2010 r. Jest wpisana do Księgi Rekordów Guinnessa jako najdłuższa na świecie kolejka wahadłowa bez podpór pośrednich: ma 5752 m długości. Kursują nią dwa wagoniki naprzemiennie.','Przejazd trwa ok. 12 minut. W najwyższym punkcie wagonik sunie ok. 320 m nad dnem wąwozu rzeki Worotan. Z okien widać głęboki kanion, wioski na zboczach i klasztor Tatew na krawędzi skały.','Kolejkę zbudowano, aby ożywić turystykę w regionie – wcześniej dojazd do klasztoru zajmował dużo czasu krętą górską drogą.'],
+    k:['Na dnie wąwozu znajduje się „Diabelski Most” – naturalny most skalny nad rzeką, z gorącymi źródłami mineralnymi.'],
+    p:'Bilet na kolejkę jest wliczony w program. Wagonik jest zamknięty i ogrzewany. Kolejka nie kursuje w poniedziałki i przy silnym wietrze – nasz dzień to środa.'},
+   {n:'Klasztor Tatew',ph:P.tatev2,g:'Prowincja Sjunik, na skraju bazaltowego płaskowyżu nad wąwozem Worotanu, ok. 1500 m n.p.m.',
+    t:['Jeden z najważniejszych zespołów klasztornych Armenii. Główny kościół Świętych Piotra i Pawła zbudowano w latach 895–906. Klasztor otaczają mury obronne, a w środku są kolejne kościoły, cele mnichów, refektarz i dzwonnica.','W XIV i XV wieku działał tu uniwersytet Tatewu – jeden z najważniejszych ośrodków nauki średniowiecznej Armenii. Wykładano teologię, filozofię, gramatykę, retorykę, matematykę, a także sztukę iluminacji rękopisów. Największym uczonym tego środowiska był Grigor Tatewaci, czczony jako święty Ormiańskiego Kościoła Apostolskiego. W czasach rozkwitu w klasztorze mieszkało kilkaset mnichów.','Klasztor był wielokrotnie niszczony przez najeźdźców i trzęsienia ziemi, ostatnio w 1931 r. Od lat 70. XX wieku jest stopniowo odbudowywany.'],
+    k:['Na dziedzińcu stoi kolumna Gawazan z 904 r. – ośmioboczny słup zwieńczony chaczkarem. Kołysała się przy lekkim pchnięciu, a mimo to przetrwała wieki trzęsień ziemi; uważano ją za „wskaźnik” wstrząsów.','Poza murami zachował się dawny młyn i tłocznia oleju.'],
+    p:'Od górnej stacji kolejki do klasztoru idzie się kilka minut. Dziedziniec jest wyłożony kamieniem – zimą bywa śliski.'}
+  ]},
+
+ {n:'4.02',wd:'czw',tag:'Dzień 6 · czwartek, 4 lutego',title:'Sewan lub Cachkadzor – do wyboru',photo:P.sevan,
+  meta:[['Nocleg','hotel 3*, Erywań'],['Posiłki','śniadanie, kolacja pożegnalna'],['Jazda','ok. 2 h 10 – 2 h 40 min']],
+  note:'Tego dnia realizujemy jeden z dwóch wariantów. Który – potwierdzimy wcześniej na WhatsAppie.',
+  plan:[['wariant A','Jezioro Sewan i klasztor Sewanawank, ok. 65 km na północny wschód od Erywania (ok. 2 h 40 min jazdy w sumie).'],['wariant B','Kurort narciarski Cachkadzor i klasztor Keczaris, ok. 55 km na północ od Erywania (ok. 2 h 10 min jazdy w sumie). Karnet i sprzęt we własnym zakresie.'],['wieczór','Kolacja pożegnalna w Erywaniu.']],
+  places:[
+   {n:'Jezioro Sewan',ph:null,g:'Prowincja Gegharkunik, ok. 65 km na północny wschód od Erywania, ok. 1900 m n.p.m.',
+    t:['Jedno z największych wysokogórskich jezior słodkowodnych na świecie – zajmuje ok. 1/25 powierzchni Armenii. Ormianie nazywają je „morzem Armenii”, bo kraj nie ma dostępu do morza.','W czasach radzieckich wodę z jeziora intensywnie wykorzystywano do nawadniania pól i produkcji energii w elektrowniach wodnych. Poziom wody obniżył się wtedy o ok. 20 m. Od lat 80. XX wieku jezioro jest chronione, a poziom wody powoli się podnosi.','Kolor wody zmienia się w ciągu dnia od turkusu po ciemny granat. Zimą brzegi bywają skute lodem, a otaczające góry są pokryte śniegiem.'],
+    k:['Z jeziora pochodzi endemiczny pstrąg sewański, zwany iszchan („książę”). Dziś najczęściej podawana jest tu ryba sig i pstrąg z hodowli.'],p:''},
+   {n:'Klasztor Sewanawank',ph:null,g:'Na półwyspie na północno-zachodnim brzegu jeziora, przy mieście Sewan.',
+    t:['Klasztor ufundowała w 874 r. księżniczka Mariam, córka króla Aszota I z dynastii Bagratydów. Zachowały się dwa kościoły z ciemnego tufu: Świętych Apostołów i Matki Bożej. Dawniej klasztor stał na wyspie; po obniżeniu się poziomu wody wyspa zamieniła się w półwysep.','Był to klasztor o surowej regule, do którego zsyłano mnichów za przewinienia. Z cypla rozciąga się jeden z najpiękniejszych widoków w Armenii: na turkusową wodę i otaczające jezioro góry.'],
+    k:['Słynne rzeźbione drewniane drzwi i kapitele z tego klasztoru można dziś zobaczyć w Muzeum Historii Armenii w Erywaniu.'],
+    p:'Do klasztoru prowadzą strome kamienne schody – zimą bywają śliskie, warto mieć buty z dobrą podeszwą. Na górze często mocno wieje.'},
+   {n:'Cachkadzor',ph:null,g:'Prowincja Kotajk, ok. 55 km na północ od Erywania, ok. 1800 m n.p.m.',
+    t:['Nazwa oznacza „dolinę kwiatów”. To najpopularniejszy ośrodek narciarski Armenii. W czasach radzieckich trenowali tu olimpijczycy, dziś przyjeżdżają rodziny i grupy na narty i snowboard.','Kolej linowa prowadzi kilkoma odcinkami na zbocza góry Tegenis. Sezon trwa od połowy grudnia do marca. Z górnych stacji widać całą dolinę, a w pogodny dzień nawet Ararat.'],
+    k:['Cachkadzor to dobra propozycja na zimowe programy incentive i wyjazdy firmowe – blisko Erywania, z hotelami różnych standardów.'],
+    p:'Karnet i wypożyczenie sprzętu są dodatkowo płatne. Kto nie jeździ na nartach, może wjechać kolejką tylko dla widoków.'},
+   {n:'Klasztor Keczaris',ph:null,g:'W samym Cachkadzorze, kilka minut od dolnej stacji kolejki.',
+    t:['Zespół kościołów z XI–XIII wieku, z szarego i różowawego kamienia. Najstarszy, kościół św. Grzegorza, ufundował w 1033 r. książę Grigor Pahlawuni. W średniowieczu był to ważny ośrodek religijny i naukowy.'],
+    k:['Wokół kościołów stoi wiele dawnych chaczkarów – dobry przykład tej sztuki w jednym miejscu.'],p:''}
+  ]},
+
+ {n:'5.02',wd:'pt',tag:'Dzień 7 · piątek, 5 lutego',title:'Wylot',photo:P.ararat,
+  meta:[['Transfer','ok. 03:30'],['Lot','LO730 · EVN 06:40 → WAW 07:45'],['Posiłki','śniadanie na wynos']],
+  plan:[['ok. 03:30','Zbiórka w lobby hotelu i transfer na lotnisko. Śniadanie dostaniemy na wynos.'],['06:40','Wylot do Warszawy, przylot o 07:45 czasu polskiego.']],
+  note:'Wieczorem 4 lutego przewodnik przypomni na WhatsAppie godzinę zbiórki i poprosi o potwierdzenie. Rano zapuka też do pokoju – nie trzeba polegać na budziku hotelowym.',places:[]}
+];
+
+const CARDS=[
+ ['Ormiański','Ես խուլ եմ։ Խնդրում եմ, գրեք։','Jestem osobą Głuchą. Proszę napisać.'],
+ ['Rosyjski','Я глухой. Пожалуйста, напишите.','Jestem osobą Głuchą. Proszę napisać.'],
+ ['Angielski','I am Deaf. Please write it down.','Jestem osobą Głuchą. Proszę napisać.'],
+ ['Rosyjski','Я из группы ORIENTO Travel. Телефон нашего гида: +995 558 45 72 21','Jestem z grupy ORIENTO Travel. Telefon naszego przewodnika.'],
+ ['Angielski','I am with the ORIENTO Travel group. Our guide’s phone: +995 558 45 72 21','Jestem z grupy ORIENTO Travel. Telefon naszego przewodnika.'],
+ ['Rosyjski','Можно счёт, пожалуйста?','Poproszę rachunek.']
+];
+
+const INFO=[
+ ['Jak się komunikujemy',['Wszystkie ważne informacje przekazujemy pisemnie, na WhatsAppie.','Co wieczór wysyłamy plan na następny dzień: godzinę i miejsce zbiórki, godzinę wyjazdu i najważniejsze punkty.','Każdą zmianę programu, godziny czy miejsca spotkania od razu piszemy na WhatsAppie.','Na postojach przewodnik zawsze poda na piśmie, o której i gdzie zbieramy się z powrotem przy autobusie.']],
+ ['W hotelach i w nagłej sytuacji',['Recepcje hoteli wiedzą, że w grupie jest osoba Głucha, i przekazują ważne informacje na piśmie.','W razie alarmu lub ewakuacji przewodnik albo pracownik hotelu osobiście zapuka do pokoju.','W każdej nagłej sytuacji proszę od razu napisać na WhatsAppie do przewodnika lub do biura.','Numer alarmowy w Armenii: 911 (działa też 112). Najszybciej jednak napisać do nas – zadzwonimy w Pana imieniu.']],
+ ['Wjazd i dokumenty',['Obywatele UE wjeżdżają do Armenii bez wizy, na pobyt do 180 dni.','Ubezpieczenie podróżne jest obowiązkowe – we własnym zakresie.']],
+ ['Czas, pieniądze, telefon',['Czas w Armenii: GMT+4, czyli zimą +3 h względem Polski.','Waluta: dram armeński (AMD). Karty działają w Erywaniu i większych miejscowościach; warto mieć trochę gotówki.','Kartę SIM lub eSIM z internetem można kupić na lotnisku zaraz po przylocie – przyda się do WhatsAppa i napisów na żywo.']],
+ ['Wyżywienie',['W programie są śniadania oraz 5 kolacji (31.01–4.02) i degustacja wina w Areni.','Lunche nie są wliczone – przewodnik wskaże miejsca po drodze.','Opcje wegańskie i bezglutenowe poza Erywaniem są ograniczone – prosimy dać znać wcześniej.']],
+ ['Pogoda i ubiór',['Przełom stycznia i lutego to mroźna, zwykle słoneczna zima: w dzień w Erywaniu ok. +4°C, nocą w Gorysie nawet ok. −11°C.','Ubiór „na cebulkę”, ciepła kurtka, czapka, rękawiczki i buty z antypoślizgową podeszwą.','W klasztorach obowiązuje skromny strój: zakryte ramiona i kolana; kobietom zaleca się chustę na głowę.']],
+ ['Pokoje',['Hotele 3*: 4 noce w Erywaniu i 1 noc w Gorysie, pokoje dwuosobowe typu twin.','Nazwy i adresy hoteli wyślemy przed wyjazdem na WhatsAppie i e-mailem.']]
+];
+
+
+const PDF='https://d0143c80-ef00-4be2-9562-63de9ff18288.usrfiles.com/ugd/4bf90d_8733f599f12243e2a37522b520b2fc1c.pdf';
+const PDFBTN='<a class="pdfb" href="'+PDF+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Program PDF</a>';
+const TRIP=['2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03','2027-02-04','2027-02-05'];
+const W='https://static.wixstatic.com/media/';
+const img=(id,w=900,h=600)=>W+id+'/v1/fill/w_'+w+',h_'+h+',al_c,q_80/foto.jpg';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const MAPQ={'Erywań':'Yerevan','Plac Republiki':'Republic Square Yerevan','Aleja Północna i Opera':'Northern Avenue Yerevan','Kaskada':'Yerevan Cascade','Świątynia w Garni':'Garni Temple','Klasztor Gegard':'Geghard Monastery','Katedra Zwartnoc':'Zvartnots Cathedral','Równina Araratu':'Ararat Plain Armenia','Chor Wirap':'Khor Virap','Areni – wino z najstarszą historią':'Areni Armenia','Klasztor Nowarank':'Noravank Monastery','Przełęcz Worotan':'Vorotan Pass Armenia','Gorys':'Goris Armenia','Skrzydła Tatewu (Wings of Tatev)':'Wings of Tatev Halidzor','Klasztor Tatew':'Tatev Monastery','Jezioro Sewan':'Lake Sevan','Klasztor Sewanawank':'Sevanavank','Cachkadzor':'Tsaghkadzor','Klasztor Keczaris':'Kecharis Monastery','Lotnisko Zwartnoc w Erywaniu':'Zvartnots International Airport'};
+const mapQ=n=>MAPQ[n]||(n+' Armenia');
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const MORE=t=>'<span class="more">'+t+' ›</span>';
+const view=$('view'), main=$('main');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const dayLabel=d=>{const i=DAYS.indexOf(d),s=d.tag.split(' · '),wd=(s[1]||'').split(',')[0],T=TRIP[i];const dt=T?(+T.slice(8))+' '+MON[+T.slice(5,7)-1]:'';return (s[0]+' · '+dt+' · '+wd).toUpperCase()};
+const short=d=>{const s=d.tag.split(' · ');return s[0]};
+let WX={};
+
+function start(){
+  const t=todayISO(), ti=TRIP.indexOf(t);
+  let b2='';
+  if(t<TRIP[0]){const n=Math.round((new Date(TRIP[0])-new Date(t))/864e5);b2='<span class="badge pk"><small>do wylotu</small>'+n+' '+(n===1?'dzień':'dni')+'</span>'}
+  else if(ti>=0){b2='<span class="badge pk"><small>dziś</small>Dzień '+(ti+1)+'</span>'}
+  return '<div class="hero"><img src="'+img(P.khor2,1000,700)+'" alt="Chor Wirap i Ararat"></div>'+
+  '<div class="card panel"><h1>Study tour do Armenii</h1><div class="sub">Przewodnik po wyjeździe<br>dzień po dniu</div><div class="badges"><span class="badge"><small>termin</small>30.01 – 05.02.2027</span>'+b2+'</div>'+PDFBTN+'</div>'+
+  '<div class="quick"><button class="card" data-go="napisy"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 13h4M12 13h6M6 16h8"/></svg></i>Napisy</button><button class="card" data-go="karty"><i><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>Karty</button><button class="card" data-go="armenia"><i><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 7 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg></i>Ciekawostki</button><button class="card" data-go="info"><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>Kontakt</button></div>'+
+  '<h2 class="sh">Program wyjazdu</h2><div class="dl">'+DAYS.map((d,i)=>'<button class="card drow'+(i===ti?' today':'')+'" data-go="d'+i+'"><img loading="lazy" src="'+img(d.photo,240,240)+'" alt=""><span class="tx"><span class="pill p">'+esc(dayLabel(d).split(' · ').slice(0,2).join(' · '))+'</span><span class="t">'+esc(d.title)+'</span></span>'+CHEV+'</button>').join('')+'</div>';
+}
+function day(i){
+  const d=DAYS[i];
+  const meta=d.meta.slice(); if(WX[TRIP[i]])meta.push(['Pogoda',WX[TRIP[i]]]);
+  return '<article class="card dcard"><div class="dhead"><span class="pill p">'+esc(dayLabel(d))+'</span><h2>'+esc(d.title)+'</h2></div>'+
+  '<div class="dimg"><img src="'+img(d.photo,1000,600)+'" alt=""></div>'+
+  '<div class="dbody"><ul class="dash">'+d.plan.map(p=>'<li><b>'+esc(p[0])+' —</b> '+esc(p[1])+'</li>').join('')+'</ul></div>'+
+  (d.note?'<div class="note">'+esc(d.note)+'</div>':'')+
+  '<div class="meta">'+meta.map(m=>'<div><span class="lab">'+esc(m[0])+'</span>'+esc(m[1])+'</div>').join('')+'</div></article>'+
+  (d.places.length?'<h2 class="sh">Co zobaczymy</h2><div class="pl">'+d.places.map((p,k)=>'<button class="card prow" data-go="d'+i+'-'+k+'">'+(p.ph?'<img loading="lazy" src="'+img(p.ph,220,220)+'" alt="">':'<span class="ph">'+esc(p.n.charAt(0))+'</span>')+'<span class="tx"><span class="t">'+esc(p.n)+'</span><span class="s">'+esc(p.g)+'</span></span>'+CHEV+'</button>').join('')+'</div>':'')+
+  '<div class="pager"><button data-go="d'+(i-1)+'"'+(i>0?'':' disabled')+'>‹ Dzień '+i+'</button><button class="go" data-go="d'+(i+1)+'"'+(i<DAYS.length-1?'':' disabled')+'>Dzień '+(i+2)+' ›</button></div>';
+}
+function place(i,k){
+  const d=DAYS[i], p=d.places[k], n=d.places.length;
+  return '<div class="'+(p.ph?'':'noimg')+'">'+(p.ph?'<div class="pimg"><img src="'+img(p.ph,1000,700)+'" alt="'+esc(p.n)+'"></div>':'')+
+  '<article class="card art"><span class="pill p">'+esc(short(d))+' · '+(k+1)+' z '+n+'</span><h2>'+esc(p.n)+'</h2>'+
+  '<div class="where">'+PIN+'<span><span class="lab" style="display:block">Gdzie</span>'+esc(p.g)+'</span></div>'+
+  p.t.map(x=>'<p>'+esc(x)+'</p>').join('')+
+  (p.k&&p.k.length?'<h3>Ciekawostki</h3><ul class="dots">'+p.k.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+  (p.p?'<div class="onsite"><span class="lab">Na miejscu</span>'+esc(p.p)+'</div>':'')+
+  '<a class="mapb" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQ(p.n))+'" target="_blank" rel="noopener">'+PIN+'Pokaż na mapie</a>'+
+  '</article>'+
+  '<div class="pager"><button data-go="'+(k>0?'d'+i+'-'+(k-1):'d'+i)+'">'+(k>0?'‹ Poprzednie':'‹ Plan dnia')+'</button><button class="go" data-go="'+(k<n-1?'d'+i+'-'+(k+1):'d'+i)+'">'+(k<n-1?'Następne ›':'Plan dnia ✓')+'</button></div></div>';
+}
+const PHR=[
+ ['Komunikacja','Jestem osobą Głuchą. Proszę napisać.','Ես խուլ եմ։ Խնդրում եմ, գրեք։','Я глухой. Пожалуйста, напишите.','I am Deaf. Please write it down.'],
+ ['Komunikacja','Proszę napisać to na kartce albo w telefonie.','Խնդրում եմ, գրեք թղթի վրա կամ հեռախոսում։','Пожалуйста, напишите на бумаге или в телефоне.','Please write it on paper or on your phone.'],
+ ['Komunikacja','Jestem z grupy ORIENTO Travel. Telefon naszego przewodnika: +995 558 45 72 21','Ես ORIENTO Travel խմբից եմ։ Մեր զբոսավարի հեռախոսահամարը՝ +995 558 45 72 21','Я из группы ORIENTO Travel. Телефон нашего гида: +995 558 45 72 21','I am with the ORIENTO Travel group. Our guide’s phone: +995 558 45 72 21'],
+ ['Komunikacja','Dzień dobry!','Բարև Ձեզ։','Здравствуйте!','Hello!'],
+ ['Komunikacja','Dziękuję bardzo!','Շատ շնորհակալություն։','Большое спасибо!','Thank you very much!'],
+ ['Restauracja','Poproszę menu.','Խնդրում եմ, մենյուն բերեք։','Меню, пожалуйста.','The menu, please.'],
+ ['Restauracja','Poproszę wodę niegazowaną.','Խնդրում եմ, առանց գազի ջուր։','Воду без газа, пожалуйста.','Still water, please.'],
+ ['Restauracja','Jedną kawę po ormiańsku, proszę.','Մեկ հայկական սուրճ, խնդրում եմ։','Один кофе по-армянски, пожалуйста.','One Armenian coffee, please.'],
+ ['Restauracja','Poproszę rachunek.','Հաշիվը բերեք, խնդրում եմ։','Счёт, пожалуйста.','The bill, please.'],
+ ['Restauracja','Czy mogę zapłacić kartą?','Կարո՞ղ եմ վճարել քարտով։','Можно оплатить картой?','Can I pay by card?'],
+ ['Zakupy','Ile to kosztuje? Proszę napisać cenę.','Ի՞նչ արժե։ Խնդրում եմ, գրեք գինը։','Сколько это стоит? Напишите цену, пожалуйста.','How much is it? Please write the price.'],
+ ['Zakupy','Gdzie jest bankomat?','Որտե՞ղ է բանկոմատը։','Где банкомат?','Where is an ATM?'],
+ ['W drodze','Proszę mnie zawieźć pod ten adres.','Խնդրում եմ, տարեք ինձ այս հասցեով։','Отвезите меня, пожалуйста, по этому адресу.','Please take me to this address.'],
+ ['W drodze','Gdzie jest toaleta?','Որտե՞ղ է զուգարանը։','Где туалет?','Where is the toilet?'],
+ ['Hotel','Proszę przekazywać mi ważne informacje na piśmie.','Խնդրում եմ, կարևոր տեղեկությունները ինձ փոխանցեք գրավոր։','Пожалуйста, передавайте мне важную информацию письменно.','Please give me important information in writing.'],
+ ['Hotel','W razie alarmu proszę zapukać do mojego pokoju.','Տագնապի դեպքում խնդրում եմ թակել իմ սենյակի դուռը։','В случае тревоги, пожалуйста, постучите в мой номер.','In case of an alarm, please knock on my door.'],
+ ['Pomoc','Potrzebuję pomocy. Proszę zadzwonić do mojego przewodnika: +995 558 45 72 21','Ինձ օգնություն է պետք։ Խնդրում եմ, զանգահարեք իմ զբոսավարին՝ +995 558 45 72 21','Мне нужна помощь. Позвоните, пожалуйста, моему гиду: +995 558 45 72 21','I need help. Please call my guide: +995 558 45 72 21'],
+ ['Pomoc','Potrzebuję lekarza.','Ինձ բժիշկ է պետք։','Мне нужен врач.','I need a doctor.'],
+ ['Pomoc','Gdzie jest apteka?','Որտե՞ղ է դեղատունը։','Где аптека?','Where is a pharmacy?'],
+ ['Pomoc','Zgubiłem się.','Ես մոլորվել եմ։','Я потерялся.','I am lost.']
+];
+const LNG=[['hy','Ormiański',2],['ru','Rosyjski',3],['en','Angielski',4]];
+let klang=ls('or-klang')||'hy', kcat='Wszystkie';
+function karty(){
+  const L=LNG.find(x=>x[0]===klang), cats=['Wszystkie',...new Set(PHR.map(p=>p[0]))];
+  const list=PHR.map((p,i)=>[p,i]).filter(([p])=>kcat==='Wszystkie'||p[0]===kcat);
+  return '<div class="kbar"><div class="seg2">'+LNG.map(l=>'<button data-l="'+l[0]+'" class="'+(l[0]===klang?'on':'')+'">'+l[1]+'</button>').join('')+'</div>'+
+  '<div class="chips">'+cats.map(c=>'<button data-c="'+esc(c)+'" class="'+(c===kcat?'on':'')+'">'+esc(c)+'</button>').join('')+'</div></div>'+
+  '<button class="card sos" id="sosb"><span class="si">SOS</span><span><b>Potrzebuję pomocy</b><small>Pokaż na cały ekran i wyślij lokalizację przewodnikowi</small></span></button>'+
+  '<div class="card own"><span class="lab">Własny tekst</span><textarea id="ownt" rows="2" placeholder="Napisz, co chce Pan pokazać…"></textarea><button class="ownb" id="ownb">Pokaż na cały ekran</button></div>'+
+  '<div class="kg">'+list.map(([p,i])=>'<button class="card kc" data-k="'+i+'"><span class="pill p">'+esc(p[0])+'</span><span class="b">'+esc(p[L[2]])+'</span><span class="pp">'+esc(p[1])+'</span></button>').join('')+'</div>';
+}
+const FACTS=[
+ ['301','Pierwsze państwo chrześcijańskie','W 301 r. Armenia jako pierwsze państwo na świecie uznała chrześcijaństwo za religię państwową – wcześniej niż Cesarstwo Rzymskie.'],
+ ['405','Własny alfabet','Alfabet ormiański stworzył mnich Mesrop Masztoc ok. 405 r. Pierwotnie miał 36 liter i do dziś jest w użyciu prawie niezmieniony.'],
+ ['782 p.n.e.','Erywań starszy niż Rzym','Twierdzę Erebuni, od której zaczął się Erywań, założono w 782 r. p.n.e. – 29 lat przed legendarnym założeniem Rzymu.'],
+ ['6100 lat','Najstarsza winiarnia świata','W jaskini Areni-1 odkryto winiarnię sprzed ok. 6100 lat. W tej samej jaskini znaleziono najstarszy znany skórzany but – ma ok. 5500 lat.'],
+ ['5137 m','Ararat – góra za granicą','Ararat jest narodowym symbolem Ormian i widnieje w herbie Armenii, choć od 1921 r. leży w Turcji. Z Erywania widać go w pogodne dni.'],
+ ['4090 m','Najwyższy szczyt: Aragac','Najwyższa góra w granicach Armenii to czterowierzchołkowy Aragac (4090 m n.p.m.). Ponad 90% kraju leży powyżej 1000 m n.p.m.'],
+ ['UNESCO','Chaczkary','W Armenii zachowały się dziesiątki tysięcy chaczkarów – kamiennych krzyży, z których każdy jest inny. Sztuka ich wykonywania jest na liście UNESCO.'],
+ ['UNESCO','Duduk i lawasz','Na liście niematerialnego dziedzictwa UNESCO są też muzyka duduka (fletu z drewna morelowego) oraz lawasz – cienki chleb pieczony w piecu tonir.'],
+ ['Prunus armeniaca','Morela – owoc z Armenii','Łacińska nazwa moreli znaczy „śliwa armeńska”. Ormianie uważają ją za owoc narodowy.'],
+ ['ok. 23 tys.','Matenadaran','Instytut rękopisów w Erywaniu przechowuje ok. 23 tysięcy dawnych rękopisów – jeden z największych takich zbiorów na świecie.'],
+ ['2011','Szachy w szkole','Od 2011 r. szachy są obowiązkowym przedmiotem w ormiańskich szkołach podstawowych. Armenia ma wielu arcymistrzów i olimpijskie złota drużynowe.'],
+ ['3 mln','Więcej Ormian za granicą','W Armenii mieszka ok. 3 mln osób, a w diasporze na całym świecie – kilka razy więcej (m.in. w Rosji, USA i Francji).'],
+ ['Polska','Ormianie w Polsce','Ormianie mieszkają w Polsce od średniowiecza. Katedra ormiańska we Lwowie pochodzi z XIV wieku, a dziś Ormianie są jedną z oficjalnych mniejszości narodowych w Polsce.'],
+ ['֏','Dram','Waluta Armenii to dram, wprowadzony w 1993 r. Ma własny symbol: ֏.'],
+ ['5752 m','Rekordowa kolejka','Skrzydła Tatewu to najdłuższa na świecie kolejka wahadłowa bez podpór pośrednich – wpisana do Księgi Rekordów Guinnessa.'],
+ ['IV wiek','Eczmiadzyn','Katedra w Eczmiadzynie, siedziba zwierzchnika Ormiańskiego Kościoła Apostolskiego, jest uważana za jedną z najstarszych katedr świata.'],
+ ['Język','Osobna gałąź','Język ormiański jest językiem indoeuropejskim, ale tworzy osobną gałąź – nie ma bliskich „krewnych”.']
+];
+function armenia(){
+  return '<div class="card panel" style="margin-top:14px"><h1 style="font-size:24px">Ciekawostki o Armenii</h1><p style="margin:8px 0 0;color:var(--mut)">Krótko o kraju, który właśnie Pan poznaje.</p></div>'+
+  '<div class="fg">'+FACTS.map(f=>'<div class="card fc"><span class="fn">'+esc(f[0])+'</span><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></div>').join('')+'</div>';
+}
+function info(){
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  return (standalone?'':'<h2 class="sh">Aplikacja na telefonie</h2><div class="card ib inst"><h3>Dodaj do ekranu głównego</h3><ul><li><b>Android (Chrome):</b> menu ⋮ → „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</li><li><b>iPhone (Safari):</b> przycisk „Udostępnij” → „Do ekranu początkowego”.</li><li>Po pierwszym otwarciu program, opisy i zdjęcia działają także bez internetu.</li></ul><button class="bigbtn" id="instb" style="display:none">Zainstaluj aplikację</button></div>')+'<h2 class="sh">Program w PDF</h2><div style="text-align:center">'+PDFBTN+'</div><h2 class="sh">Kontakt · WhatsApp</h2>'+
+  '<a class="card contact" href="https://wa.me/995558457221"><i>WA</i><div><span class="lab">Teimuraz · ORIENTO</span><span>+995 558 45 72 21</span></div></a>'+
+  '<a class="card contact" href="https://wa.me/995500887758"><i>WA</i><div><span class="lab">Biuro ORIENTO</span><span>+995 500 88 77 58</span></div></a>'+
+  '<a class="card contact" href="mailto:info@orientotravel.com"><i>@</i><div><span class="lab">E-mail</span><span>info@orientotravel.com</span></div></a>'+
+  '<h2 class="sh">Pogoda</h2><div id="wx"></div>'+
+  '<h2 class="sh">Ważne informacje</h2>'+INFO.map(s=>'<div class="card ib"><h3>'+s[0]+'</h3><ul>'+s[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+}
+function napisy(){
+  const inFrame=window.self!==window.top;
+  const SRx=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const url=location.href.split('#')[0]+'#napisy-start';
+  let btn;
+  if(!SRx) btn='<div class="note" style="margin:16px 14px">Ta przeglądarka nie obsługuje rozpoznawania mowy. Proszę otworzyć stronę w Chrome (Android) lub Safari (iPhone).</div>';
+  else if(inFrame) btn='<a class="bigbtn" href="'+esc(url)+'" target="_blank" rel="noopener">Otwórz napisy na pełnym ekranie</a>';
+  else btn='<button class="bigbtn" data-cap="1">▶ Włącz napisy</button>';
+  return '<div class="card panel" style="margin-top:14px"><h1 style="font-size:24px">Napisy na żywo</h1><p style="margin:10px 0 0;text-align:left">Przewodnik ma mikrofon krawatowy, którego odbiornik jest podłączony do Pana telefonu. Telefon zamienia mowę na tekst – napisy pojawiają się od razu i przesuwają w górę. Widać ostatnie 10 minut.</p></div>'+btn+
+  '<div class="card ib"><h3>Jak przygotować telefon</h3><ul><li>Podłączyć odbiornik mikrofonu do gniazda telefonu (USB-C lub Lightning).</li><li>Mieć internet – kartę SIM lub eSIM z Armenii.</li><li>Przy pierwszym uruchomieniu zezwolić na dostęp do mikrofonu.</li><li>Dodać stronę napisów do ekranu głównego, aby otwierała się jak aplikacja.</li></ul></div>'+
+  '<div class="card ib"><h3>Telefon z Androidem?</h3><ul><li>Można też użyć darmowej aplikacji Google „Transkrypcja na żywo” (Live Transcribe): w ustawieniach wybrać język polski i mikrofon zewnętrzny.</li></ul></div>'+
+  '<div class="card ib"><h3>Bez zasięgu</h3><ul><li>Napisy potrzebują internetu. W górach zasięg bywa słaby – wtedy wszystko, o czym mówi przewodnik, jest w zakładce „Program”, przy każdym miejscu.</li></ul></div>';
+}
+
+let APP=false;
+const INFRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function launcher(){
+  const u=location.href.split('#')[0];
+  return '<div class="launch"><div class="hero"><img src="'+img(P.khor2,1000,640)+'" alt="Chor Wirap i Ararat"></div>'+
+  '<div class="card panel"><h1>Study tour do Armenii</h1><div class="sub">Przewodnik po wyjeździe<br>dzień po dniu</div><div class="badges"><span class="badge"><small>termin</small>30.01 – 05.02.2027</span></div>'+PDFBTN+'</div>'+
+  '<button class="bigbtn" data-open="start">Otwórz przewodnik</button>'+
+  '<div class="sec2"><button data-open="karty">Karty</button><button data-open="armenia">Ciekawostki</button></div>'+
+  '<p class="tip">Przewodnik otworzy się na pełnym ekranie.</p></div>';
+}
+const TITLES={napisy:'Napisy na żywo',karty:'Karty do pokazania',armenia:'Ciekawostki o Armenii',info:'Informacje'};
+function route(){
+  if(INFRAME&&!APP){document.body.classList.add('embed');view.innerHTML=launcher();return}
+  document.body.classList.remove('embed');
+  let h=location.hash.replace('#','');
+  if(h==='napisy-start'){h='napisy';setTimeout(openCap,50)}
+  let html,ttl='',tab='',back=false,m;
+  if((m=h.match(/^d(\d)-(\d+)$/))&&DAYS[+m[1]]&&DAYS[+m[1]].places[+m[2]]){const d=DAYS[+m[1]];html=place(+m[1],+m[2]);ttl=esc(d.places[+m[2]].n)+'<small>'+esc(short(d))+' · '+esc(d.title)+'</small>';back=true}
+  else if((m=h.match(/^d(\d)$/))&&DAYS[+m[1]]){const d=DAYS[+m[1]];html=day(+m[1]);ttl=esc(short(d))+'<small>'+esc(d.tag.split(' · ')[1]||'')+'</small>';back=true}
+  else if(TITLES[h]){html=({napisy,karty,armenia,info})[h]();ttl=TITLES[h];tab=h}
+  else html=start();
+  view.innerHTML=html; $('ttl').innerHTML=ttl; $('back').classList.toggle('on',back); $('logo').style.display=back?'none':'';
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.r===tab||(!tab&&b.dataset.r===''&&!TITLES[h])));
+  main.scrollTop=0;
+  if(h==='info')renderWx();
+}
+const go=r=>{location.hash=r?'#'+r:'#start'};
+$('back').onclick=()=>{const h=location.hash.replace('#','');const m=h.match(/^d(\d)-\d+$/);go(m?'d'+m[1]:'')};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.r)});
+view.addEventListener('click',e=>{
+  const op=e.target.closest('[data-open]');if(op){APP=true;try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const pr=f.call(el);if(pr&&pr.catch)pr.catch(()=>{})}}catch(x){}location.hash='#'+op.dataset.open;route();return}
+  const g=e.target.closest('[data-go]');if(g&&!g.disabled){go(g.dataset.go);return}
+  const k=e.target.closest('[data-k]');if(k){const c=PHR[+k.dataset.k],L=LNG.find(x=>x[0]===klang);$('fb').textContent=c[L[2]];$('fp').textContent=c[1];$('full').classList.add('on');return}
+  const lb=e.target.closest('[data-l]');if(lb){klang=lb.dataset.l;ls('or-klang',klang);const y=main.scrollTop;view.innerHTML=karty();main.scrollTop=y;return}
+  const cb=e.target.closest('[data-c]');if(cb){kcat=cb.dataset.c;const y=main.scrollTop;view.innerHTML=karty();main.scrollTop=y;return}
+  if(e.target.id==='instb'&&deferred){deferred.prompt();deferred=null;e.target.style.display='none';return}
+  if(e.target.closest('#sosb')){$('sos').classList.add('on');return}
+  if(e.target.id==='ownb'){const v=($('ownt').value||'').trim();if(!v)return;$('fb').textContent=v;$('fp').textContent='';$('full').classList.add('on');return}
+  if(e.target.closest('[data-cap]'))openCap();
+});
+$('full').onclick=()=>$('full').classList.remove('on');
+window.addEventListener('hashchange',route);
+
+let fsz=Math.round(+(ls('or-fs')||18));
+let bf=ls('or-bf')||'Familjen Grotesk';
+const applyS=()=>{const r=document.documentElement.style;r.setProperty('--fs',fsz+'px');r.setProperty('--bf','"'+bf+'"');$('fv').textContent=fsz;document.querySelectorAll('#fonts button').forEach(b=>b.classList.toggle('on',b.dataset.f===bf))};
+$('fonts').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){bf=b.dataset.f;ls('or-bf',bf);applyS()}});
+$('logo').addEventListener('click',()=>go(''));
+$('logo').addEventListener('keydown',e=>{if(e.key==='Enter')go('')});
+applyS();
+$('aa').onclick=()=>$('sheet').classList.add('on');
+$('sok').onclick=()=>$('sheet').classList.remove('on');
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').classList.remove('on')});
+$('fm').onclick=()=>{fsz=Math.max(15,fsz-1);ls('or-fs',fsz);applyS()};
+$('fp2').onclick=()=>{fsz=Math.min(26,fsz+1);ls('or-fs',fsz);applyS()};
+
+/* pogoda */
+const LOCS=[['Erywań',40.18,44.51,'Erywań, Garni, Gegard, Zwartnoc, Chor Wirap'],['Gorys',39.51,46.34,'nocleg 2 lutego'],['Tatew',39.38,46.25,'kolejka i klasztor, 3 lutego'],['Sewan',40.56,45.01,'wariant A, 4 lutego'],['Cachkadzor',40.53,44.72,'wariant B, 4 lutego']];
+const DAYLOC={'2027-01-31':0,'2027-02-01':0,'2027-02-02':1,'2027-02-03':2,'2027-02-04':3,'2027-02-05':0};
+const WC=c=>c===0?['☀','bezchmurnie']:c<=2?['⛅','częściowo pochmurno']:c===3?['☁','pochmurno']:c<=48?['🌫','mgła']:c<=57?['🌦','mżawka']:c<=67?['🌧','deszcz']:c<=77?['❄','śnieg']:c<=82?['🌦','przelotny deszcz']:c<=86?['🌨','przelotny śnieg']:['⛈','burza'];
+const WDN=['nd','pon','wt','śr','czw','pt','sob'];
+const lbl=s=>{const [y,m,d]=s.split('-').map(Number);return WDN[new Date(y,m-1,d).getDay()]+' '+String(d).padStart(2,'0')+'.'+String(m).padStart(2,'0')};
+const r=n=>Math.round(n)+'°';
+let WXD=null, wxErr=false;
+fetch('https://api.open-meteo.com/v1/forecast?latitude='+LOCS.map(l=>l[1]).join(',')+'&longitude='+LOCS.map(l=>l[2]).join(',')+'&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FYerevan&forecast_days=16')
+ .then(x=>x.json()).then(d=>{WXD=Array.isArray(d)?d:[d];
+   Object.keys(DAYLOC).forEach(t=>{const dl=WXD[DAYLOC[t]]&&WXD[DAYLOC[t]].daily;if(!dl)return;const k=dl.time.indexOf(t);if(k<0)return;const w=WC(dl.weather_code[k]);WX[t]=w[0]+' '+r(dl.temperature_2m_max[k])+' / '+r(dl.temperature_2m_min[k])});
+   const h=location.hash.replace('#','');if(h==='info'||/^d\d$/.test(h))route();
+ }).catch(()=>{wxErr=true;if(location.hash==='#info')renderWx()});
+function renderWx(){
+  const el=$('wx'); if(!el)return;
+  const clim='<div class="card ib"><h3>Typowa pogoda (koniec stycznia)</h3><ul><li>Erywań: w dzień ok. +2…+4°C, nocą ok. −6…−8°C.</li><li>Gorys i Tatew: w dzień ok. 0°C, nocą do ok. −11°C.</li><li>Sewan i Cachkadzor: w dzień ok. −3°C, nocą ok. −12°C.</li></ul></div>';
+  if(!WXD){el.innerHTML='<p class="lead" style="margin:0 16px 12px">'+(wxErr?'Nie udało się pobrać prognozy – sprawdź internet.':'Ładowanie prognozy…')+'</p>'+clim;return}
+  el.innerHTML='<p class="lead" style="margin:0 16px 12px">Prognoza na 16 dni. Dni wyjazdu są różowe – prognoza na nie pojawi się ok. 2 tygodnie przed wylotem.</p>'+WXD.map((loc,i)=>{const dl=loc.daily;return '<div class="card wl"><h3>'+LOCS[i][0]+'</h3><div class="s">'+LOCS[i][3]+'</div><div class="wr">'+dl.time.map((t,k)=>{const w=WC(dl.weather_code[k]);return '<div class="wd'+(TRIP.includes(t)?' trip':'')+'"><b>'+lbl(t)+'</b><span class="ic2" aria-label="'+w[1]+'">'+w[0]+'</span><span class="tt">'+r(dl.temperature_2m_max[k])+'</span> <span class="lo">'+r(dl.temperature_2m_min[k])+'</span></div>'}).join('')+'</div></div>'}).join('')+clim;
+}
+
+/* napisy na żywo */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const KEEP=10*60*1000;
+let lines=[], interim='', rec=null, want=false, lang=ls('or-lang')||'pl-PL', cfs=+(ls('or-cfs')||30), lock=null;
+try{lines=JSON.parse(sessionStorage.getItem('or-lines')||'[]')}catch(e){lines=[]}
+const feed=$('feed'), cap=$('cap');
+const LANGS=[['pl-PL','PL'],['en-US','EN'],['ru-RU','RU']];
+const hm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let stick=true; feed.addEventListener('scroll',()=>{stick=feed.scrollHeight-feed.scrollTop-feed.clientHeight<60});
+function draw(){
+  const now=Date.now(); lines=lines.filter(l=>now-l.ts<KEEP);
+  try{sessionStorage.setItem('or-lines',JSON.stringify(lines))}catch(e){}
+  if(!lines.length&&!interim){feed.innerHTML='<div class="empty">Tu pojawią się słowa przewodnika.<br>Naciśnij „Start”.</div>';return}
+  feed.innerHTML=lines.map((l,i)=>'<p class="ln'+(i<lines.length-4?' old':'')+'">'+(i===0||l.ts-lines[i-1].ts>60000?'<time>'+hm(l.ts)+'</time>':'')+esc(l.t)+'</p>').join('')+(interim?'<p class="ln int">'+esc(interim)+'</p>':'');
+  if(stick)feed.scrollTop=feed.scrollHeight;
+}
+const lname=()=>LANGS.find(x=>x[0]===lang)[1];
+function setSt(txt,cls){$('cst').innerHTML=esc(txt)+'<small>Ostatnie 10 minut · '+lname()+'</small>';$('cdot').className='dot'+(cls?' '+cls:'')}
+function applyC(){feed.style.setProperty('--cfs',cfs+'px');$('clang').textContent=lname()}
+async function wake(on){try{if(on&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}if(!on&&lock){lock.release();lock=null}}catch(e){}}
+function begin(){
+  if(!SR){setSt('Brak obsługi mowy','err');return}
+  rec=new SR(); rec.lang=lang; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+  rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const s=e.results[i][0].transcript.trim();if(!s)continue;if(e.results[i].isFinal)lines.push({t:s.charAt(0).toUpperCase()+s.slice(1),ts:Date.now()});else it+=s+' '}interim=it.trim();draw()};
+  rec.onstart=()=>setSt('Słucham…','on');
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;setSt('Brak zgody na mikrofon','err');ui()}else if(e.error==='network')setSt('Brak internetu – ponawiam…','err')};
+  rec.onend=()=>{interim='';draw();if(want)setTimeout(()=>{if(want){try{begin()}catch(e){}}},300);else setSt('Zatrzymane','')};
+  try{rec.start()}catch(e){}
+}
+function ui(){const b=$('cgo');b.textContent=want?'❚❚ Pauza':'▶ Start';b.classList.toggle('live',want)}
+function openCap(){cap.classList.add('on');applyC();draw();setSt(want?'Słucham…':'Gotowe do startu',want?'on':'')}
+$('cgo').onclick=()=>{want=!want;ui();if(want){wake(true);begin()}else{wake(false);try{rec&&rec.stop()}catch(e){}}};
+$('cx').onclick=()=>{want=false;ui();wake(false);try{rec&&rec.stop()}catch(e){};cap.classList.remove('on')};
+$('cclr').onclick=()=>{lines=[];interim='';draw()};
+$('cplus').onclick=()=>{cfs=Math.min(52,cfs+3);ls('or-cfs',cfs);applyC()};
+$('cminus').onclick=()=>{cfs=Math.max(20,cfs-3);ls('or-cfs',cfs);applyC()};
+$('clang').onclick=()=>{const i=LANGS.findIndex(x=>x[0]===lang);lang=LANGS[(i+1)%LANGS.length][0];ls('or-lang',lang);applyC();setSt(want?'Słucham…':'Gotowe do startu',want?'on':'');if(want){try{rec.stop()}catch(e){}}};
+setInterval(()=>{if(cap.classList.contains('on'))draw()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&want)wake(true)});
+
+/* SOS */
+$('sosc').onclick=()=>$('sos').classList.remove('on');
+$('sosloc').onclick=()=>{
+  const st=$('sosst'), send=t=>{location.href='https://wa.me/995558457221?text='+encodeURIComponent(t)};
+  if(!navigator.geolocation){send('Potrzebuję pomocy!');return}
+  st.textContent='Szukam lokalizacji…';
+  navigator.geolocation.getCurrentPosition(p=>{const c=p.coords;send('Potrzebuję pomocy! Moja lokalizacja: https://maps.google.com/?q='+c.latitude.toFixed(5)+','+c.longitude.toFixed(5))},()=>{st.textContent='Nie udało się ustalić lokalizacji – wysyłam wiadomość bez niej.';send('Potrzebuję pomocy!')},{enableHighAccuracy:true,timeout:12000});
+};
+/* kopiowanie napisów */
+$('ccopy').onclick=()=>{const txt=lines.map(l=>hm(l.ts)+' '+l.t).join('\n');if(!txt)return;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('ccopy').textContent='Skopiowano ✓';setTimeout(()=>$('ccopy').textContent='Kopiuj',1800)}).catch(()=>{})};
+/* instalacja + offline */
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=$('instb');if(b)b.style.display=''});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(()=>{
+  const urls=new Set([img(P.khor2,1000,700),img(P.khor2,1000,640)]);
+  DAYS.forEach(d=>{urls.add(img(d.photo,240,240));urls.add(img(d.photo,1000,600));d.places.forEach(p=>{if(p.ph){urls.add(img(p.ph,220,220));urls.add(img(p.ph,1000,700))}})});
+  if('caches' in window)caches.open('oriento-img-v1').then(c=>urls.forEach(u=>c.match(u).then(m=>{if(!m)fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{})})));
+}).catch(()=>{})}
+
+route();
+}
+</script>
+</body>
+</html>
